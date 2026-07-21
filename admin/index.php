@@ -78,7 +78,7 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     <title>Admin Dashboard - CV Platform</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../assets/css/neobrutalism-backend.css?v=20260721">
+    <link rel="stylesheet" href="../assets/css/backend.css?v=20260721">
     <style>
         .admin-header {
             background: var(--secondary);

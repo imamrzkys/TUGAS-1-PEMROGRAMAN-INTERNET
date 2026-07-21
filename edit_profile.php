@@ -78,33 +78,33 @@ closeDBConnection($conn);
     <title>Edit Profil - CV Platform</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/neobrutalism-backend.css?v=20260721">
+    <link rel="stylesheet" href="assets/css/backend.css?v=20260721">
     <style>
+        /* Form styling */
         .form-container {
             background: var(--card);
             border: var(--border-width) solid var(--primary);
-            padding: 40px;
+            padding: 45px;
             box-shadow: var(--shadow-brutal);
-            max-width: 1000px;
             margin-bottom: 40px;
         }
         .form-container h2 {
             font-size: 32px;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
             padding-bottom: 20px;
             border-bottom: 3px solid var(--primary);
         }
         .form-row {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            gap: 25px;
             margin-bottom: 25px;
         }
         .form-row.full {
             grid-template-columns: 1fr;
         }
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 0;
         }
         .form-group label {
             display: block;
@@ -146,6 +146,7 @@ closeDBConnection($conn);
             padding: 15px;
             background: var(--bg);
             border: 2px solid var(--primary);
+            margin: 25px 0;
         }
         .checkbox-group input[type="checkbox"] {
             width: 24px;
@@ -196,6 +197,9 @@ closeDBConnection($conn);
         @media (max-width: 768px) {
             .form-row {
                 grid-template-columns: 1fr;
+            }
+            .form-container {
+                padding: 30px 25px;
             }
         }
     </style>
