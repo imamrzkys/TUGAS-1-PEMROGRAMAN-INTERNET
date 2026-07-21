@@ -13,7 +13,8 @@ Platform CV profesional berbasis web yang memungkinkan multiple users untuk memb
 - 👑 **Admin Panel** - User management and platform settings
 - 🌓 **Dark/Light Mode** - Theme toggle with localStorage persistence
 - 📱 **Fully Responsive** - Optimized for desktop, tablet, and mobile
-- 🎨 **Smooth Animations** - Skill progress bars and hover effects
+- 🎨 **Neobrutalism Design** - Bold colors, thick borders, brutal shadows
+- ✨ **Smooth Animations** - Bounce effects, striped progress bars, hover transitions
 - 🔗 **Clean URLs** - SEO-friendly URLs (e.g., `/username`)
 - 🗄️ **MySQL Database** - Structured relational data storage
 - 🛡️ **Security** - SQL injection protection, XSS prevention, session management
@@ -171,22 +172,25 @@ users (1) ──< (*) cv_certifications
 - **Database**: MySQL 5.7+
 - **Frontend**: HTML5, CSS3, JavaScript
 - **Server**: Apache with mod_rewrite
-- **Fonts**: Google Fonts (Playfair Display, DM Sans)
+- **Design**: Neobrutalism (inspired by [neobrutalism.dev](https://www.neobrutalism.dev/))
+- **Fonts**: Google Fonts (Space Grotesk)
 - **Icons**: Font Awesome 6
 
-## 📸 Screenshots
+## 🎨 Design Features
 
-### Login Page
-Clean and modern authentication interface with tab-based navigation.
+### Neobrutalism Style
+Desain modern dengan karakteristik:
+- **Bold Colors**: Yellow (#FFD700), Red (#FF6B6B), Cyan (#4ECDC4), Purple (#A78BFA)
+- **Thick Borders**: 3px solid black borders on all elements
+- **Brutal Shadows**: 8px offset shadows without blur
+- **Space Grotesk Font**: Bold typography with heavy weights (800-900)
+- **Playful Animations**: Bouncing avatar, shaking theme toggle, striped progress bars
+- **No Rounded Corners**: Pure rectangular shapes for brutal aesthetic
 
-### Admin Dashboard
-Complete user management with statistics and configuration options.
-
-### User Dashboard
-Personal control panel for CV management and profile editing.
-
-### Public CV View
-Professional CV display with dark mode support and smooth animations.
+### Responsive Layout
+- **Desktop**: Fixed sidebar with scrollable main content
+- **Mobile**: Stacked layout with full-width sections
+- **Dark Mode**: Complete color inversion with persistent theme storage
 
 ## 🌐 URL Structure
 
