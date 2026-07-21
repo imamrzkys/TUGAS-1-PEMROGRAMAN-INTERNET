@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Neobrutalism</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #FAFAFA;
+            padding: 50px;
+        }
+        .test-card {
+            background: #FFFFFF;
+            border: 3px solid #000000;
+            padding: 40px;
+            box-shadow: 8px 8px 0px #000000;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+        .test-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px #000000;
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+        .badge {
+            background: #FFD700;
+            color: #000000;
+            padding: 10px 24px;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            display: inline-block;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 5px;
+        }
+        .button {
+            background: #FF6B6B;
+            color: #FFFFFF;
+            padding: 15px 30px;
+            border: 3px solid #000000;
+            box-shadow: 6px 6px 0px #000000;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .button:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h1>Test Neobrutalism Design</h1>
+        <p style="font-size: 18px; line-height: 1.8; margin-bottom: 20px;">
+            Jika Anda melihat design ini dengan border hitam tebal, shadow offset, dan warna-warna bold, berarti CSS neobrutalism sudah aktif!
+        </p>
+        <div class="badge">Badge Test</div>
+        <div class="badge" style="background: #4ECDC4;">Another Badge</div>
+        <div class="badge" style="background: #A78BFA;">Purple Badge</div>
+        <br><br>
+        <button class="button">Test Button</button>
+    </div>
+    
+    <div class="test-card" style="background: #FFD700;">
+        <h1>Brutal Card Yellow</h1>
+        <p style="font-size: 16px;">Card dengan background kuning - typical neobrutalism!</p>
+    </div>
+</body>
+</html>
