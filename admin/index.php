@@ -83,28 +83,61 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
         .admin-header {
             background: var(--secondary);
             color: var(--primary);
-            padding: 35px;
+            padding: 35px 40px;
             border: var(--border-width) solid var(--primary);
             margin-bottom: 35px;
             box-shadow: var(--shadow-brutal);
+            position: relative;
+            overflow: hidden;
+        }
+        .admin-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(0,0,0,0.05) 20px,
+                rgba(0,0,0,0.05) 40px
+            );
+            pointer-events: none;
         }
         .admin-header h2 {
-            font-size: 32px;
-            margin-bottom: 10px;
+            font-size: 42px;
+            margin-bottom: 12px;
+            word-wrap: break-word;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -2px;
+        }
+        .admin-header p {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
         }
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 25px;
             margin-bottom: 35px;
         }
         .stat-card {
             background: var(--card);
-            padding: 30px;
+            padding: 40px 35px;
             border: var(--border-width) solid var(--primary);
             box-shadow: var(--shadow-brutal);
             text-align: center;
             transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         .stat-card:hover {
             transform: translate(-4px, -4px);
@@ -127,13 +160,19 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
         .users-table {
             background: var(--card);
             border: var(--border-width) solid var(--primary);
-            padding: 30px;
+            padding: 35px;
             box-shadow: var(--shadow-brutal);
             overflow-x: auto;
+            margin-bottom: 40px;
+        }
+        .users-table h3 {
+            margin-bottom: 25px;
+            font-size: 24px;
         }
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 800px;
         }
         th {
             text-align: left;
@@ -275,7 +314,7 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
         
         <main class="main-content">
             <div class="admin-header">
-                <h1><i class="fa-solid fa-chart-line"></i> Admin Dashboard</h1>
+                <h2><i class="fa-solid fa-chart-line"></i> Admin Dashboard</h2>
                 <p>Kelola pengguna dan pengaturan platform CV</p>
             </div>
             
@@ -307,8 +346,8 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
             
             <div class="default-cv-section">
                 <h3><i class="fa-solid fa-star"></i> Pengaturan CV Default</h3>
-                <p style="color: #64748b; font-size: 13px; margin-bottom: 15px;">
-                    CV ini akan ditampilkan ketika pengguna mengakses <code>/project_cv/</code>
+                <p style="color: var(--primary); font-size: 14px; margin-bottom: 15px; font-weight: 600;">
+                    CV ini akan ditampilkan ketika pengguna mengakses <code style="background: var(--accent); padding: 2px 6px; border: 2px solid var(--primary); font-weight: 700;">/project_cv/</code>
                 </p>
                 <form method="POST" class="default-cv-form">
                     <select name="default_username" required>

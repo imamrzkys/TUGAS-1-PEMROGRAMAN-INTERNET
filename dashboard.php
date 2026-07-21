@@ -43,6 +43,25 @@ if (isset($_GET['logout'])) {
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="assets/css/neobrutalism-backend.css?v=20260721">
+    <style>
+        .dashboard-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+        }
+        .dashboard-card {
+            min-height: 140px;
+        }
+        .card-content h3 {
+            white-space: nowrap;
+            overflow: visible;
+        }
+        .card-content p {
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .big-text {
+            white-space: nowrap;
+        }
+    </style>
 </head>
 <body>
     <div class="dashboard-container">

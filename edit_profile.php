@@ -76,96 +76,136 @@ closeDBConnection($conn);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Profil - CV Platform</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/neobrutalism-backend.css?v=20260721">
     <style>
         .form-container {
-            background: white;
-            border-radius: 12px;
-            padding: 35px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.08);
-            max-width: 900px;
+            background: var(--card);
+            border: var(--border-width) solid var(--primary);
+            padding: 40px;
+            box-shadow: var(--shadow-brutal);
+            max-width: 1000px;
+            margin-bottom: 40px;
+        }
+        .form-container h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .form-row.full {
+            grid-template-columns: 1fr;
         }
         .form-group {
-            margin-bottom: 22px;
+            margin-bottom: 25px;
         }
         .form-group label {
             display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         .form-group input,
         .form-group textarea,
         .form-group select {
             width: 100%;
-            padding: 12px 15px;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 14px;
-            font-family: 'DM Sans', sans-serif;
+            padding: 14px 16px;
+            border: var(--border-width) solid var(--primary);
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--card);
+            transition: all 0.2s;
         }
         .form-group textarea {
-            min-height: 120px;
+            min-height: 140px;
             resize: vertical;
+            line-height: 1.6;
         }
         .form-group input:focus,
-        .form-group textarea:focus {
+        .form-group textarea:focus,
+        .form-group select:focus {
             outline: none;
-            border-color: #c9a84c;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            box-shadow: 4px 4px 0px var(--primary);
+            transform: translate(-2px, -2px);
         }
         .checkbox-group {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            padding: 15px;
+            background: var(--bg);
+            border: 2px solid var(--primary);
         }
         .checkbox-group input[type="checkbox"] {
-            width: auto;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+        .checkbox-group label {
+            margin: 0 !important;
+            cursor: pointer;
+            font-size: 14px !important;
         }
         .alert {
-            padding: 15px 20px;
-            border-radius: 8px;
+            padding: 18px 22px;
             margin-bottom: 25px;
+            border: var(--border-width) solid var(--primary);
+            box-shadow: 4px 4px 0px var(--primary);
+            font-weight: 700;
+            font-size: 15px;
         }
         .alert-success {
-            background: #d1fae5;
-            color: #065f46;
-            border: 1px solid #6ee7b7;
+            background: var(--tertiary);
+            color: var(--primary);
         }
         .alert-error {
-            background: #fee2e2;
-            color: #991b1b;
-            border: 1px solid #fca5a5;
+            background: var(--secondary);
+            color: var(--primary);
         }
         .btn-submit {
-            background: #0a1628;
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 8px;
+            background: var(--primary);
+            color: var(--card);
+            padding: 16px 40px;
+            border: var(--border-width) solid var(--primary);
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 900;
             cursor: pointer;
-            transition: all .3s;
+            transition: all .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Space Grotesk', sans-serif;
+            box-shadow: var(--shadow-brutal);
         }
         .btn-submit:hover {
-            background: #1a3a6b;
-            transform: translateY(-1px);
+            background: var(--quaternary);
+            color: var(--primary);
+            transform: translate(-4px, -4px);
+            box-shadow: var(--shadow-brutal-hover);
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <div class="dashboard-container">
-        <nav class="sidebar">
+        <nav class="sidebar-dash">
             <div class="sidebar-header">
                 <h2><i class="fa-solid fa-user-circle"></i> Dashboard</h2>
+                <p>User Panel</p>
             </div>
             <ul class="sidebar-menu">
                 <li><a href="dashboard.php"><i class="fa-solid fa-home"></i> Beranda</a></li>
