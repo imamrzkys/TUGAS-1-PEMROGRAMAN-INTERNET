@@ -76,46 +76,59 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - CV Platform</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/neobrutalism-backend.css?v=20260721">
     <style>
         .admin-header {
-            background: linear-gradient(135deg, #0a1628 0%, #1a3a6b 100%);
-            color: white;
-            padding: 30px;
-            border-radius: 12px;
-            margin-bottom: 30px;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 35px;
+            border: var(--border-width) solid var(--primary);
+            margin-bottom: 35px;
+            box-shadow: var(--shadow-brutal);
+        }
+        .admin-header h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
         }
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
         }
         .stat-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+            background: var(--card);
+            padding: 30px;
+            border: var(--border-width) solid var(--primary);
+            box-shadow: var(--shadow-brutal);
             text-align: center;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .stat-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: var(--shadow-brutal-hover);
         }
         .stat-number {
-            font-size: 36px;
-            font-weight: 800;
-            color: #0a1628;
-            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
         }
         .stat-label {
-            font-size: 14px;
-            color: #64748b;
-            margin-top: 5px;
+            font-size: 12px;
+            color: var(--primary);
+            margin-top: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         .users-table {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+            background: var(--card);
+            border: var(--border-width) solid var(--primary);
+            padding: 30px;
+            box-shadow: var(--shadow-brutal);
             overflow-x: auto;
         }
         table {
@@ -124,99 +137,134 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
         }
         th {
             text-align: left;
-            padding: 12px;
-            border-bottom: 2px solid #e2e8f0;
-            font-weight: 600;
-            font-size: 13px;
-            color: #64748b;
+            padding: 15px 12px;
+            border-bottom: 3px solid var(--primary);
+            font-weight: 900;
+            font-size: 12px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         td {
-            padding: 12px;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 13px;
+            padding: 15px 12px;
+            border-bottom: 2px solid var(--bg);
+            font-size: 14px;
+            font-weight: 600;
         }
         tr:hover {
-            background: #f8fafc;
+            background: var(--accent);
         }
         .badge {
             display: inline-block;
-            padding: 4px 10px;
-            border-radius: 12px;
+            padding: 6px 14px;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 2px solid var(--primary);
         }
         .badge-admin {
-            background: #fef3c7;
-            color: #92400e;
+            background: var(--secondary);
+            color: var(--primary);
         }
         .badge-user {
-            background: #dbeafe;
-            color: #1e40af;
+            background: var(--tertiary);
+            color: var(--primary);
         }
         .btn-action {
-            padding: 6px 12px;
-            border-radius: 6px;
+            padding: 8px 16px;
             text-decoration: none;
             font-size: 12px;
-            margin-right: 5px;
+            margin-right: 8px;
             display: inline-block;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: 2px solid var(--primary);
+            transition: all 0.2s;
         }
         .btn-view {
-            background: #0a1628;
-            color: white;
+            background: var(--primary);
+            color: var(--card);
+            box-shadow: 3px 3px 0px var(--primary);
+        }
+        .btn-view:hover {
+            background: var(--tertiary);
+            color: var(--primary);
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--primary);
         }
         .btn-delete {
-            background: #dc2626;
-            color: white;
+            background: var(--secondary);
+            color: var(--primary);
+            box-shadow: 3px 3px 0px var(--primary);
+        }
+        .btn-delete:hover {
+            background: var(--primary);
+            color: var(--card);
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--primary);
         }
         .alert {
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+            padding: 18px 22px;
+            margin-bottom: 25px;
+            border: var(--border-width) solid var(--primary);
+            box-shadow: 4px 4px 0px var(--primary);
+            font-weight: 700;
         }
         .alert-success {
-            background: #d1fae5;
-            color: #065f46;
-            border: 1px solid #6ee7b7;
+            background: var(--tertiary);
+            color: var(--primary);
         }
         .default-cv-section {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.08);
-            margin-bottom: 30px;
+            background: var(--card);
+            border: var(--border-width) solid var(--primary);
+            padding: 30px;
+            box-shadow: var(--shadow-brutal);
+            margin-bottom: 35px;
         }
         .default-cv-section h3 {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 22px;
         }
         .default-cv-form {
             display: flex;
-            gap: 10px;
+            gap: 15px;
             align-items: center;
         }
         .default-cv-form select {
             flex: 1;
-            padding: 10px;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 8px;
+            padding: 14px;
+            border: var(--border-width) solid var(--primary);
             font-size: 14px;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
         }
         .default-cv-form button {
-            padding: 10px 24px;
-            background: #0a1628;
-            color: white;
-            border: none;
-            border-radius: 8px;
+            padding: 14px 28px;
+            background: var(--primary);
+            color: var(--card);
+            border: var(--border-width) solid var(--primary);
             cursor: pointer;
-            font-weight: 600;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-family: 'Space Grotesk', sans-serif;
+            box-shadow: 4px 4px 0px var(--primary);
+            transition: all 0.2s;
+        }
+        .default-cv-form button:hover {
+            background: var(--quaternary);
+            color: var(--primary);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--primary);
         }
     </style>
 </head>
 <body>
     <div class="dashboard-container">
-        <nav class="sidebar">
+        <nav class="sidebar-dash">
             <div class="sidebar-header">
                 <h2><i class="fa-solid fa-shield-halved"></i> Admin Panel</h2>
+                <p>Administrator</p>
             </div>
             <ul class="sidebar-menu">
                 <li class="active"><a href="index.php"><i class="fa-solid fa-home"></i> Dashboard</a></li>

@@ -90,16 +90,16 @@ closeDBConnection($conn);
   <title>CV — <?= htmlspecialchars($cv['full_name']) ?> | <?= htmlspecialchars($cv['title']) ?></title>
   <meta name="description" content="Curriculum Vitae profesional <?= htmlspecialchars($cv['full_name']) ?>, <?= htmlspecialchars($cv['title']) ?>.">
   
-  <!-- Google Fonts -->
+  <!-- Google Fonts - Neobrutalism -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="/project_cv/style.css">
+  <!-- Stylesheet with cache busting -->
+  <link rel="stylesheet" href="/project_cv/style.css?v=20260721">
 </head>
 <body>
 

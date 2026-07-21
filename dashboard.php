@@ -40,15 +40,16 @@ if (isset($_GET['logout'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard - <?= htmlspecialchars($cv['full_name'] ?? '') ?></title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/neobrutalism-backend.css?v=20260721">
 </head>
 <body>
     <div class="dashboard-container">
-        <nav class="sidebar">
+        <nav class="sidebar-dash">
             <div class="sidebar-header">
                 <h2><i class="fa-solid fa-user-circle"></i> Dashboard</h2>
+                <p>User Panel</p>
             </div>
             <ul class="sidebar-menu">
                 <li class="active"><a href="dashboard.php"><i class="fa-solid fa-home"></i> Beranda</a></li>
@@ -66,7 +67,7 @@ if (isset($_GET['logout'])) {
             
             <div class="dashboard-grid">
                 <div class="dashboard-card">
-                    <div class="card-icon" style="background: #0a1628;"><i class="fa-solid fa-link"></i></div>
+                    <div class="card-icon bg-accent"><i class="fa-solid fa-link"></i></div>
                     <div class="card-content">
                         <h3>URL CV Anda</h3>
                         <p class="cv-url">/project_cv/<?= $username ?></p>
@@ -75,7 +76,7 @@ if (isset($_GET['logout'])) {
                 </div>
                 
                 <div class="dashboard-card">
-                    <div class="card-icon" style="background: #c9a84c;"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="card-icon bg-secondary"><i class="fa-solid fa-graduation-cap"></i></div>
                     <div class="card-content">
                         <h3>IPK</h3>
                         <p class="big-text"><?= number_format($cv['ipk'] ?? 0, 2) ?></p>
@@ -83,7 +84,7 @@ if (isset($_GET['logout'])) {
                 </div>
                 
                 <div class="dashboard-card">
-                    <div class="card-icon" style="background: #1a3a6b;"><i class="fa-solid fa-calendar"></i></div>
+                    <div class="card-icon bg-tertiary"><i class="fa-solid fa-calendar"></i></div>
                     <div class="card-content">
                         <h3>Semester</h3>
                         <p class="big-text"><?= $cv['semester'] ?? 1 ?></p>
@@ -91,7 +92,7 @@ if (isset($_GET['logout'])) {
                 </div>
                 
                 <div class="dashboard-card">
-                    <div class="card-icon" style="background: #16a34a;"><i class="fa-solid fa-award"></i></div>
+                    <div class="card-icon bg-quaternary"><i class="fa-solid fa-award"></i></div>
                     <div class="card-content">
                         <h3>Status</h3>
                         <p><?= $cv['has_scholarship'] ? htmlspecialchars($cv['scholarship_name']) : 'Mahasiswa Reguler' ?></p>
