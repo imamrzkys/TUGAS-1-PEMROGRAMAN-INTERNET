@@ -1,8 +1,5 @@
-/* ═══════════════════════════════════════════
-   CV Imam Rizki Saputra — Stylesheet
-   ═══════════════════════════════════════════ */
+/* NEOBRUTALISM CV PLATFORM - STYLESHEET */
 
-/* ─── RESET & VARIABLES ─── */
 *,*::before,*::after {
   margin: 0;
   padding: 0;
@@ -10,26 +7,38 @@
 }
 
 :root {
-  --primary: #0a1628;
-  --primary-light: #1a3a6b;
-  --accent-gold: #c9a84c;
-  --bg: #f0f4ff;
-  --card: #ffffff;
-  --text: #0a1628;
-  --text-secondary: #4a5568;
-  --border: #e2e8f0;
-  --shadow: 0 2px 12px rgba(10,22,40,.08);
-  --shadow-hover: 0 6px 24px rgba(10,22,40,.14);
+  /* Neobrutalism Color Palette */
+  --primary: #000000;
+  --accent: #FFD700;
+  --secondary: #FF6B6B;
+  --tertiary: #4ECDC4;
+  --quaternary: #A78BFA;
+  --bg: #FAFAFA;
+  --card: #FFFFFF;
+  --text: #000000;
+  --text-secondary: #666666;
+  --border: #000000;
+  --border-width: 3px;
+  
+  /* Neobrutalism Shadows */
+  --shadow-brutal: 8px 8px 0px #000000;
+  --shadow-brutal-hover: 12px 12px 0px #000000;
+  --shadow-brutal-active: 4px 4px 0px #000000;
 }
 
 .dark {
-  --bg: #0d1117;
-  --card: #161b22;
-  --text: #e6edf3;
-  --text-secondary: #8b949e;
-  --border: #30363d;
-  --shadow: 0 2px 12px rgba(0,0,0,.3);
-  --shadow-hover: 0 6px 24px rgba(0,0,0,.45);
+  --primary: #FFFFFF;
+  --accent: #FFD700;
+  --secondary: #FF6B6B;
+  --tertiary: #4ECDC4;
+  --bg: #1A1A1A;
+  --card: #2A2A2A;
+  --text: #FFFFFF;
+  --text-secondary: #AAAAAA;
+  --border: #FFFFFF;
+  --shadow-brutal: 8px 8px 0px #FFFFFF;
+  --shadow-brutal-hover: 12px 12px 0px #FFFFFF;
+  --shadow-brutal-active: 4px 4px 0px #FFFFFF;
 }
 
 html {
@@ -37,29 +46,31 @@ html {
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 400;
+  font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+  font-weight: 500;
   background: var(--bg);
   color: var(--text);
-  transition: background .35s, color .35s;
+  transition: background 0.3s ease, color 0.3s ease;
   display: flex;
   min-height: 100vh;
+  line-height: 1.6;
 }
 
-h1, h2, h3, .playfair {
-  font-family: 'Playfair Display', serif;
+h1, h2, h3, .heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 
-/* ═══════════════════════════════════════════
-   SIDEBAR
-   ═══════════════════════════════════════════ */
+/* SIDEBAR - NEOBRUTALISM STYLE */
 .sidebar {
-  width: 280px;
+  width: 320px;
   height: 100vh;
-  background: var(--primary);
-  color: #fff;
-  padding: 36px 24px 28px;
+  background: var(--accent);
+  border-right: var(--border-width) solid var(--border);
+  padding: 40px 30px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -71,23 +82,29 @@ h1, h2, h3, .playfair {
 }
 
 .sidebar::-webkit-scrollbar {
-  width: 4px;
+  width: 8px;
 }
 
 .sidebar::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,.15);
-  border-radius: 4px;
+  background: var(--primary);
+  border: 2px solid var(--accent);
 }
 
-/* Avatar */
+/* Avatar - Brutal Style */
 .avatar {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  border: 3px solid var(--accent-gold);
-  margin-bottom: 18px;
+  width: 140px;
+  height: 140px;
+  border: 4px solid var(--border);
+  box-shadow: var(--shadow-brutal);
+  margin-bottom: 24px;
   overflow: hidden;
   flex-shrink: 0;
+  transform: rotate(-2deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.avatar:hover {
+  transform: rotate(2deg) scale(1.05);
 }
 
 .avatar img {
@@ -97,334 +114,504 @@ h1, h2, h3, .playfair {
   object-position: center top;
 }
 
-/* Sidebar text */
+/* Sidebar Text - Brutal Typography */
 .sidebar h1 {
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 28px;
+  font-weight: 900;
   text-align: center;
-  letter-spacing: 1.5px;
-  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+  color: var(--primary);
+  text-transform: uppercase;
+  line-height: 1.1;
 }
 
 .sidebar .subtitle {
-  font-size: 12.5px;
-  font-weight: 300;
-  opacity: .82;
+  font-size: 16px;
+  font-weight: 700;
   text-align: center;
-  margin-bottom: 2px;
+  margin-bottom: 6px;
+  color: var(--primary);
+  background: var(--secondary);
+  padding: 6px 16px;
+  border: 2px solid var(--border);
+  display: inline-block;
+  transform: rotate(-1deg);
 }
 
 .sidebar .univ {
-  font-size: 11px;
-  font-weight: 300;
-  opacity: .6;
+  font-size: 14px;
+  font-weight: 600;
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 30px;
+  color: var(--primary);
 }
 
-/* Divider */
+/* Divider - Brutal Line */
 .divider {
   width: 100%;
-  height: 1px;
-  background: rgba(255,255,255,.12);
-  margin: 14px 0;
+  height: 3px;
+  background: var(--primary);
+  margin: 24px 0 20px;
 }
 
-/* Sidebar section labels */
+/* Sidebar Section Labels */
 .side-label {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 3px;
-  color: var(--accent-gold);
-  font-weight: 600;
-  margin-bottom: 12px;
+  letter-spacing: 2px;
+  color: var(--primary);
+  font-weight: 800;
+  margin-bottom: 16px;
   width: 100%;
   text-align: left;
+  background: var(--tertiary);
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0px var(--border);
 }
 
-
-/* ─── CONTACT ─── */
+/* CONTACT LIST - Brutal Cards */
 .contact-list {
   width: 100%;
   list-style: none;
 }
 
 .contact-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: 300;
+  background: var(--card);
+  border: var(--border-width) solid var(--border);
+  padding: 12px 14px;
   margin-bottom: 10px;
-  line-height: 1.5;
-  word-break: break-all;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 4px 4px 0px var(--border);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  word-break: break-word;
+}
+
+.contact-list li:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--border);
 }
 
 .contact-list li i {
-  width: 16px;
+  width: 20px;
   text-align: center;
-  color: var(--accent-gold);
-  margin-top: 2px;
+  color: var(--secondary);
   flex-shrink: 0;
+  font-size: 16px;
 }
 
 
-/* ─── SKILLS ─── */
+/* SKILLS - Neobrutalism Progress Bars */
 .skill {
   width: 100%;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  background: var(--card);
+  border: var(--border-width) solid var(--border);
+  padding: 14px;
+  box-shadow: 4px 4px 0px var(--border);
 }
 
 .skill-header {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
-  font-weight: 400;
-  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.skill-header span:last-child {
+  color: var(--secondary);
 }
 
 .skill-bar {
   width: 100%;
-  height: 5px;
-  background: rgba(255,255,255,.1);
-  border-radius: 3px;
+  height: 12px;
+  background: var(--bg);
+  border: 2px solid var(--border);
   overflow: hidden;
+  position: relative;
 }
 
 .skill-fill {
   height: 100%;
-  background: var(--accent-gold);
-  border-radius: 3px;
+  background: var(--secondary);
   width: 0;
-  transition: width 1.4s cubic-bezier(.22,.61,.36,1);
+  transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.1) 10px,
+    rgba(0,0,0,0.1) 20px
+  );
+  animation: stripeMove 1s linear infinite;
+}
+
+@keyframes stripeMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(20px); }
 }
 
 
-/* ─── TROPHY LIST ─── */
+/* TROPHY LIST - Brutal Achievement Cards */
 .trophy-list {
   width: 100%;
   list-style: none;
 }
 
 .trophy-list li {
+  background: var(--quaternary);
+  border: var(--border-width) solid var(--border);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 300;
-  margin-bottom: 8px;
-  line-height: 1.45;
+  gap: 12px;
+  box-shadow: 4px 4px 0px var(--border);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  line-height: 1.5;
+  color: var(--primary);
+  transform: rotate(0deg);
+}
+
+.trophy-list li:nth-child(odd) {
+  transform: rotate(-0.5deg);
+}
+
+.trophy-list li:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.trophy-list li:hover {
+  transform: rotate(0deg) translate(-2px, -2px) scale(1.02);
+  box-shadow: 6px 6px 0px var(--border);
 }
 
 .trophy-list li i {
-  color: var(--accent-gold);
-  margin-top: 2px;
+  color: var(--accent);
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 18px;
+  filter: drop-shadow(2px 2px 0px var(--border));
 }
 
 
-/* ═══════════════════════════════════════════
-   MAIN CONTENT
-   ═══════════════════════════════════════════ */
+/* MAIN CONTENT - Neobrutalism Layout */
 .main {
-  margin-left: 280px;
+  margin-left: 320px;
   flex: 1;
-  padding: 40px 48px 0;
+  padding: 50px 60px 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-
-/* ─── THEME TOGGLE ─── */
+/* THEME TOGGLE - Brutal Button */
 .theme-toggle {
   position: fixed;
-  top: 18px;
-  right: 22px;
+  top: 30px;
+  right: 30px;
   z-index: 100;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  background: var(--card);
-  color: var(--text);
+  width: 60px;
+  height: 60px;
+  border: var(--border-width) solid var(--border);
+  background: var(--accent);
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 17px;
-  transition: all .3s;
-  box-shadow: var(--shadow);
+  font-size: 24px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: var(--shadow-brutal);
+  transform: rotate(-5deg);
 }
 
 .theme-toggle:hover {
-  transform: scale(1.1);
-  box-shadow: var(--shadow-hover);
+  transform: rotate(5deg) scale(1.1);
+  box-shadow: var(--shadow-brutal-hover);
+}
+
+.theme-toggle:active {
+  transform: rotate(0deg) scale(0.95);
+  box-shadow: var(--shadow-brutal-active);
 }
 
 
-/* ─── SECTION LABELS ─── */
+/* SECTION LABELS - Brutal Headers */
 .section-label {
-  font-size: 10px;
+  font-size: 14px;
   text-transform: uppercase;
-  letter-spacing: 3.5px;
-  color: var(--accent-gold);
-  font-weight: 600;
-  margin-bottom: 8px;
+  letter-spacing: 2px;
+  color: var(--primary);
+  font-weight: 800;
+  margin-bottom: 12px;
+  background: var(--tertiary);
+  display: inline-block;
+  padding: 6px 20px;
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0px var(--border);
+  transform: rotate(-1deg);
 }
 
 .section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px;
-  font-weight: 800;
-  margin-bottom: 22px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 32px;
   color: var(--text);
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
-/* Section spacing */
+/* Section Spacing */
 .section {
-  margin-bottom: 38px;
+  margin-bottom: 60px;
+  animation: sectionSlide 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes sectionSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 
-/* ─── PROFILE CARD ─── */
+/* PROFILE CARD - Neobrutalism Style */
 .profile-card {
   background: var(--card);
-  border-left: 4px solid var(--primary-light);
-  border-radius: 8px;
-  padding: 26px 28px;
-  box-shadow: var(--shadow);
-  transition: all .35s;
-  margin-bottom: 16px;
+  border: var(--border-width) solid var(--border);
+  padding: 40px;
+  box-shadow: var(--shadow-brutal);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 100%;
+  background: var(--secondary);
+}
+
+.profile-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-brutal-hover);
 }
 
 .profile-card p {
-  font-size: 14px;
-  line-height: 1.85;
-  color: var(--text-secondary);
-  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--text);
+  font-weight: 500;
 }
 
 .badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
+  gap: 16px;
+  margin-top: 28px;
 }
 
 .badge {
-  background: var(--primary);
-  color: #fff;
-  font-size: 11.5px;
-  font-weight: 500;
-  padding: 6px 16px;
-  border-radius: 20px;
-  letter-spacing: .3px;
-  transition: all .3s;
-}
-
-.dark .badge {
-  background: var(--primary-light);
+  background: var(--accent);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 10px 24px;
+  border: var(--border-width) solid var(--border);
+  letter-spacing: 0.5px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0px var(--border);
 }
 
 .badge:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgba(10,22,40,.2);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--border);
 }
 
 
-/* ─── EDUCATION CARD ─── */
+/* EDUCATION CARD - Brutal Gradient Box */
 .edu-card {
-  background: linear-gradient(135deg, #0a1628 0%, #1a3a6b 100%);
-  color: #fff;
-  border-radius: 10px;
-  padding: 30px 32px;
-  box-shadow: var(--shadow);
-  margin-bottom: 22px;
+  background: var(--secondary);
+  border: var(--border-width) solid var(--border);
+  padding: 40px;
+  box-shadow: var(--shadow-brutal);
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.edu-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(0,0,0,0.05) 20px,
+    rgba(0,0,0,0.05) 40px
+  );
+  pointer-events: none;
+}
+
+.edu-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-brutal-hover);
 }
 
 .edu-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 800;
-  margin-bottom: 4px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  position: relative;
+  z-index: 1;
 }
 
 .edu-card .edu-sub {
-  font-size: 13px;
-  font-weight: 300;
-  opacity: .8;
-  margin-bottom: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--primary);
+  position: relative;
+  z-index: 1;
 }
 
 .edu-stats {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
 }
 
 .edu-stat {
-  background: rgba(255,255,255,.1);
-  border-radius: 8px;
-  padding: 14px 22px;
+  background: var(--card);
+  border: var(--border-width) solid var(--border);
+  padding: 20px 28px;
   text-align: center;
   flex: 1;
-  min-width: 100px;
+  min-width: 120px;
+  box-shadow: 4px 4px 0px var(--border);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.edu-stat:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--border);
 }
 
 .edu-stat .num {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--accent-gold);
+  font-family: 'Space Grotesk', serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--secondary);
+  line-height: 1;
 }
 
 .edu-stat .lbl {
-  font-size: 10.5px;
-  font-weight: 300;
-  margin-top: 2px;
-  opacity: .8;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 8px;
   text-transform: uppercase;
   letter-spacing: 1px;
+  color: var(--text);
 }
 
 
-/* ─── ORGANIZATION CARDS ─── */
+/* ORGANIZATION CARDS - Neobrutalism Grid */
 .org-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-  margin-bottom: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
 }
 
 .org-card {
   background: var(--card);
-  border-radius: 10px;
-  padding: 24px 24px 20px;
-  box-shadow: var(--shadow);
-  transition: transform .3s, box-shadow .3s;
-  border-top: 3px solid var(--primary-light);
+  border: var(--border-width) solid var(--border);
+  padding: 32px;
+  box-shadow: var(--shadow-brutal);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.org-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--tertiary);
 }
 
 .org-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover);
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-brutal-hover);
 }
 
+.org-card:nth-child(1)::before { background: var(--tertiary); }
+.org-card:nth-child(2)::before { background: var(--quaternary); }
+.org-card:nth-child(3)::before { background: var(--secondary); }
+
 .org-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 4px;
+  font-family: 'Space Grotesk', serif;
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 8px;
   color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
 }
 
 .org-card .org-role {
-  font-size: 12px;
-  color: var(--accent-gold);
-  font-weight: 500;
-  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .org-card ul {
@@ -433,162 +620,216 @@ h1, h2, h3, .playfair {
 }
 
 .org-card ul li {
-  font-size: 12.5px;
-  color: var(--text-secondary);
-  font-weight: 300;
-  padding: 3px 0;
+  font-size: 15px;
+  color: var(--text);
+  font-weight: 500;
+  padding: 10px 0;
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  line-height: 1.55;
+  gap: 12px;
+  line-height: 1.6;
+  border-bottom: 2px solid var(--bg);
+}
+
+.org-card ul li:last-child {
+  border-bottom: none;
 }
 
 .org-card ul li i {
-  color: var(--primary-light);
-  margin-top: 3px;
-  font-size: 8px;
+  color: var(--secondary);
+  margin-top: 4px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 
-.dark .org-card ul li i {
-  color: var(--accent-gold);
-}
 
-
-/* ─── CERTIFICATIONS ─── */
+/* CERTIFICATIONS - Neobrutalism Grid */
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 32px;
+  gap: 20px;
+  margin-bottom: 40px;
 }
 
 .cert-item {
   background: var(--card);
-  border-radius: 8px;
-  padding: 18px 20px;
-  box-shadow: var(--shadow);
+  border: var(--border-width) solid var(--border);
+  padding: 24px;
+  box-shadow: var(--shadow-brutal);
   display: flex;
   align-items: center;
-  gap: 14px;
-  transition: transform .3s, box-shadow .3s;
+  gap: 20px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--quaternary);
 }
 
 .cert-item:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-brutal-hover);
 }
 
 .cert-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  background: var(--primary);
-  color: var(--accent-gold);
+  width: 60px;
+  height: 60px;
+  border: var(--border-width) solid var(--border);
+  background: var(--accent);
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
+  font-size: 28px;
   flex-shrink: 0;
+  box-shadow: 4px 4px 0px var(--border);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cert-item:hover .cert-icon {
+  transform: rotate(5deg) scale(1.1);
 }
 
 .cert-item .cert-name {
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--text);
-  line-height: 1.45;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: -0.2px;
 }
 
 .cert-item .cert-source {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-secondary);
-  font-weight: 300;
-  margin-top: 2px;
+  font-weight: 600;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 
-/* ═══════════════════════════════════════════
-   FOOTER
-   ═══════════════════════════════════════════ */
+/* FOOTER - Neobrutalism Style */
 .site-footer {
   background: var(--primary);
-  color: #fff;
-  border-radius: 12px 12px 0 0;
-  padding: 32px 36px 22px;
+  border: var(--border-width) solid var(--border);
+  padding: 50px 40px 30px;
   margin-top: auto;
   text-align: center;
+  box-shadow: var(--shadow-brutal);
+  position: relative;
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0px,
+    var(--accent) 20px,
+    var(--secondary) 20px,
+    var(--secondary) 40px,
+    var(--tertiary) 40px,
+    var(--tertiary) 60px,
+    var(--quaternary) 60px,
+    var(--quaternary) 80px
+  );
 }
 
 .site-footer .ft-line {
-  width: 60px;
-  height: 2px;
-  background: var(--accent-gold);
-  margin: 0 auto 18px;
-  border-radius: 2px;
+  width: 100px;
+  height: 4px;
+  background: var(--accent);
+  margin: 0 auto 24px;
 }
 
 .site-footer h4 {
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 4px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
 }
 
 .site-footer .ft-sub {
-  font-size: 12px;
-  font-weight: 300;
-  opacity: .7;
-  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--accent);
 }
 
 .ft-socials {
   display: flex;
   justify-content: center;
-  gap: 18px;
-  margin-bottom: 16px;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .ft-socials a {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255,255,255,.2);
+  width: 50px;
+  height: 50px;
+  border: var(--border-width) solid var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font-size: 15px;
+  color: var(--accent);
+  font-size: 20px;
   text-decoration: none;
-  transition: all .3s;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: transparent;
+  box-shadow: 4px 4px 0px var(--accent);
 }
 
 .ft-socials a:hover {
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
-  transform: translateY(-2px);
+  background: var(--accent);
+  color: var(--primary);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--accent);
 }
 
 .site-footer .ft-credit {
-  font-size: 10px;
-  opacity: .45;
-  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 
-/* ═══════════════════════════════════════════
-   RESPONSIVE — Mobile (<768px)
-   ═══════════════════════════════════════════ */
+/* RESPONSIVE - Mobile (<768px) */
 @media (max-width: 768px) {
   .sidebar {
     position: relative;
     width: 100%;
     height: auto;
-    padding: 28px 20px;
+    padding: 40px 25px;
+    border-right: none;
+    border-bottom: var(--border-width) solid var(--border);
   }
 
   .main {
     margin-left: 0;
-    padding: 28px 18px 0;
+    padding: 40px 20px 0;
+  }
+
+  .section-title {
+    font-size: 32px;
   }
 
   .cert-grid {
@@ -600,7 +841,58 @@ h1, h2, h3, .playfair {
   }
 
   .theme-toggle {
-    top: 12px;
-    right: 14px;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
   }
+
+  .edu-stats {
+    flex-direction: column;
+  }
+
+  .edu-stat {
+    min-width: 100%;
+  }
+}
+
+/* ANIMATIONS */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+/* Apply entrance animations */
+.sidebar {
+  animation: slideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.avatar {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.theme-toggle {
+  animation: shake 3s ease-in-out infinite;
 }
